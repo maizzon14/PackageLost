@@ -11,7 +11,7 @@ public class BoxSpawner : NetworkBehaviour
     [SerializeField] int maxCajas;
 
     readonly List<NetworkObject> cajas = new List<NetworkObject>();
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    readonly Dictionary<NetworkObject, int> contador = new Dictionary<NetworkObject, int>();    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public override void OnNetworkSpawn()
     {
@@ -32,8 +32,13 @@ public class BoxSpawner : NetworkBehaviour
             
             cajas.RemoveAll(c => c != null || !c.IsSpawned);
 
-            if (cajas.Count < maxCajas)
+            if (contador.Count < maxCajas)
+            {
+                Debug.Log(contador.Count);
                 SpawnerBox();
+                
+            }
+                
         }
     }
 
@@ -46,7 +51,7 @@ public class BoxSpawner : NetworkBehaviour
         NetworkObject caja = Instantiate(prefab, punto.position, punto.rotation);
 
         caja.Spawn();
-
+        contador.Add(caja,0);
         cajas.Add(caja);
     }
 }

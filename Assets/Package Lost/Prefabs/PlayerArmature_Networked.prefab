@@ -206,9 +206,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   posBox: {fileID: 7829442076679996280}
   minForce: 1
-  maxForce: 25
-  maxChargeTime: 5
-  upwardcurve: 0.8
+  maxForce: 10
+  maxChargeTime: 0.5
+  upwardcurve: 0.4
   trajectoryLine: {fileID: 4080677234329401212}
   maxPoints: 40
   timeStep: 0.05

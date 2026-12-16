@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class LobbyManager : MonoBehaviour
 {
-    private const string GameSceneName = "MainScene";
+    private const string GameSceneName = "Mapa";
     public static LobbyManager Instance;
     public bool started = false;
 
