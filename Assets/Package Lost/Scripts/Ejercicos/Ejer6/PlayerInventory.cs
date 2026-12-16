@@ -24,8 +24,13 @@ public class PlayerInventory : NetworkBehaviour
 		// Only owner manages its own Cloud Save
 		if (!IsOwner) return;
 
-		// 1. Load saved inventory
-		List<NetworkItem> savedItems = await CloudSaveManager.Instance.LoadInventoryAsync();
+        if (AnalyticsManager.Instance != null)
+        {
+            AnalyticsManager.Instance.RecordMatchJoined(IsHost);
+        }
+
+        // 1. Load saved inventory
+        List<NetworkItem> savedItems = await CloudSaveManager.Instance.LoadInventoryAsync();
 		if (savedItems.Count > 0)
 		{
 			InitializeInventoryServerRpc(savedItems.ToArray());

@@ -190,4 +190,12 @@ public class BasePoints : NetworkBehaviour
 		textos[indice].text = texto;
 		textos[indice].color = esMia ? Color.yellow : Color.white;
 	}
+
+    public bool TryGetOwner(int baseIndex, out ulong ownerId)
+    {
+        ownerId = 0;
+        if (baseIndex < 0 || baseIndex >= bases.Count || !bases[baseIndex].ocupada) return false;
+        ownerId = bases[baseIndex].duenoClientId;
+        return true;
+    }
 }
