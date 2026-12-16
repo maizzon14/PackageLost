@@ -9,6 +9,8 @@ public class PlayerHit : NetworkBehaviour
     BoxCollider hitTrigger;
     private StarterAssetsInputs input;
     private bool hitDone;
+
+    private bool hitCounted;
     
 
     private void Awake()
@@ -33,7 +35,7 @@ public class PlayerHit : NetworkBehaviour
     private IEnumerator Attack()
     {
         hitDone = false;
-
+        hitCounted = false;
         hitTrigger.enabled = true;
 
         yield return new WaitForSeconds(0.2f);
@@ -67,6 +69,12 @@ public class PlayerHit : NetworkBehaviour
         {
             DropBoxesServerRpc(player);
             hitDone = true;
+
+            if (!hitCounted)
+            {
+                hitCounted = true;
+                GetComponentInParent<PlayerMatchStats>().RegisterHit();
+            }
         }
 
         print($"he hiteado al jugador: {player.OwnerClientId}");
