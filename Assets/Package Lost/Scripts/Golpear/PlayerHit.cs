@@ -89,6 +89,6 @@ public class PlayerHit : NetworkBehaviour
         if (playerPickUp == null) return;
 
         playerPickUp.DropAllBoxesServer();
-
+        if (NetworkObject.TryGetComponent(out PlayerStats stats)) stats.AddHitRpc();
     }
 }

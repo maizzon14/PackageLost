@@ -234,6 +234,7 @@ public class PlayerPickUp : NetworkBehaviour
         rb.isKinematic = true;
 
         heldBoxes.Add(box);
+        PlayerStats.RegisterCarrier(box.NetworkObjectId, OwnerClientId);
         heldCount.Value = heldBoxes.Count;
     }
 

@@ -78,5 +78,55 @@ public class CloudSaveManager : MonoBehaviour
 
 		return new List<NetworkItem>();
 	}
-	#endregion
+    #endregion
+    #region PLAYER STATS
+    private const string StatsKey = "playerStats";
+    private string statsWriteLock = null;
+
+    // null = la carga ha fallado (NO se debe guardar encima). Jugador nuevo = stats a cero.
+    public async Task<PlayerStatsData> LoadStatsAsync()
+    {
+        try
+        {
+            var results = await CloudSaveService.Instance.Data.Player.LoadAsync(
+                new HashSet<string> { StatsKey }
+            );
+
+            if (results.TryGetValue(StatsKey, out Item item))
+            {
+                statsWriteLock = item.WriteLock;
+                return item.Value.GetAs<PlayerStatsData>();
+            }
+
+            statsWriteLock = null;
+            return new PlayerStatsData();
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error loading stats: {e}");
+            return null;
+        }
+    }
+
+    public async Task<bool> SaveStatsAsync(PlayerStatsData stats)
+    {
+        try
+        {
+            var data = new Dictionary<string, SaveItem>
+            {
+                { StatsKey, new SaveItem(stats, statsWriteLock) }
+            };
+
+            var result = await CloudSaveService.Instance.Data.Player.SaveAsync(data);
+            statsWriteLock = result[StatsKey];
+            Debug.Log($"Stats saved: {stats}");
+            return true;
+        }
+        catch (CloudSaveException e)
+        {
+            Debug.LogWarning($"Error saving stats: {e.Message}");
+            return false;
+        }
+    }
+    #endregion
 }

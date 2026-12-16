@@ -13,7 +13,9 @@ public class BaseTrigger : NetworkBehaviour
 
 		if (!other.CompareTag("Box"))
 			return;
-		if(BasePoints.Instance != null)
+
+        PlayerStats.CreditDelivery(other.GetComponentInParent<NetworkObject>());
+        if (BasePoints.Instance != null)
 			BasePoints.Instance.AddPoint(baseIndex,1);
 	}
 
