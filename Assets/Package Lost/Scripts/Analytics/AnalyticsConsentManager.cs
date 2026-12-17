@@ -62,6 +62,8 @@ public class AnalyticsConsentManager : MonoBehaviour
             {
                 // First time launching: ask the player for permission
                 if (consentPanel != null) consentPanel.SetActive(true);
+
+                ShowCursor();
             }
         }
         catch (Exception ex)
@@ -77,6 +79,8 @@ public class AnalyticsConsentManager : MonoBehaviour
         EnableDataCollection();
 
         if (consentPanel != null) consentPanel.SetActive(false);
+
+        HideCursor();
     }
 
     public void OnDeclineConsent()
@@ -86,6 +90,8 @@ public class AnalyticsConsentManager : MonoBehaviour
         DisableDataCollection();
 
         if (consentPanel != null) consentPanel.SetActive(false);
+
+        HideCursor();
     }
 
     public void RevokeConsent()
@@ -112,5 +118,17 @@ public class AnalyticsConsentManager : MonoBehaviour
 
         IsCollectionEnabled = false;
         Debug.Log("[AnalyticsConsent] Data collection stopped.");
+    }
+
+    private void ShowCursor()
+    {
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    private void HideCursor()
+    {
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 }
